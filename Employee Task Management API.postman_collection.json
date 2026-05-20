@@ -1,0 +1,273 @@
+{
+  "info": {
+    "_postman_id": "a40afb6e-e5bf-4230-a416-f60b636669b6",
+    "name": "Employee Task Management API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "55023519",
+    "_collection_link": "https://go.postman.co/collection/55023519-a40afb6e-e5bf-4230-a416-f60b636669b6?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Register User",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"fullName\": \"Harsh Dwivedi\",\r\n  \"email\": \"harsh@test.com\",\r\n  \"password\": \"123456\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/auth/register",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "auth",
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login User",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"harsh@test.com\",\r\n  \"password\": \"123456\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/auth/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create Task",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhMGQyY2E5ZTc5OTkyNTY0NDJmMzZhMCIsImlhdCI6MTc3OTI0ODQyMCwiZXhwIjoxNzc5ODUzMjIwfQ.6XEy_vBj9-LrAxJjerMCTHmI5dBzhrXdDPlBDCzojC8",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"title\": \"Complete Internship Assignment\",\r\n  \"description\": \"Build Employee Task Management API\",\r\n  \"priority\": \"High\",\r\n  \"dueDate\": \"2026-05-21\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/tasks",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "tasks"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get All Tasks",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhMGQyY2E5ZTc5OTkyNTY0NDJmMzZhMCIsImlhdCI6MTc3OTI0ODQyMCwiZXhwIjoxNzc5ODUzMjIwfQ.6XEy_vBj9-LrAxJjerMCTHmI5dBzhrXdDPlBDCzojC8",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/tasks",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "tasks"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Single Task",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhMGQyY2E5ZTc5OTkyNTY0NDJmMzZhMCIsImlhdCI6MTc3OTI0ODQyMCwiZXhwIjoxNzc5ODUzMjIwfQ.6XEy_vBj9-LrAxJjerMCTHmI5dBzhrXdDPlBDCzojC8",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/tasks/YOUR_TASK_ID",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "tasks",
+            "YOUR_TASK_ID"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Task",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhMGQyY2E5ZTc5OTkyNTY0NDJmMzZhMCIsImlhdCI6MTc3OTI0ODQyMCwiZXhwIjoxNzc5ODUzMjIwfQ.6XEy_vBj9-LrAxJjerMCTHmI5dBzhrXdDPlBDCzojC8",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"status\": \"Completed\",\r\n  \"priority\": \"Medium\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/tasks/YOUR_TASK_ID",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "tasks",
+            "YOUR_TASK_ID"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Task",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhMGQyY2E5ZTc5OTkyNTY0NDJmMzZhMCIsImlhdCI6MTc3OTI0ODQyMCwiZXhwIjoxNzc5ODUzMjIwfQ.6XEy_vBj9-LrAxJjerMCTHmI5dBzhrXdDPlBDCzojC8",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/tasks/YOUR_TASK_ID",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "tasks",
+            "YOUR_TASK_ID"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Invalid Token Test",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhMGQyY2E5ZTc5OTkyNTY0NDJmMzZhMCIsImlhdCI6MTc3OTI0ODQyMCwiZXhwIjoxNzc5ODUzMjIwfQ.6XEy_vBj9-LrAxJjerMCTHmI5dBzhrXdDPlBDCzojC8",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/api/tasks/123abc",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "tasks",
+            "123abc"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
